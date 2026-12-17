@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import cookie from "@fastify/cookie";
 import dotenv from "dotenv";
 import { sequelize } from "./config/database.js";
+import "./models/index.js";
 
 dotenv.config();
 
@@ -25,6 +26,10 @@ const start = async () => {
 
     await sequelize.authenticate();
     app.log.info("Connected to PostgreSQL successfully");
+
+    // Temporary: create tables from models until migrations are introduced.
+    await sequelize.sync();
+    app.log.info("Database models synced successfully");
 
     const port = Number(process.env.PORT) || 3000;
     await app.listen({ port, host: "0.0.0.0" });
