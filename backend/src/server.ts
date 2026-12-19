@@ -4,6 +4,9 @@ import cookie from "@fastify/cookie";
 import dotenv from "dotenv";
 import { sequelize } from "./config/database.js";
 import "./models/index.js";
+import authRoutes from "./routes/auth.js";
+import deviceRoutes from "./routes/devices.js";
+import interactionRoutes from "./routes/interactions.js";
 
 dotenv.config();
 
@@ -23,6 +26,10 @@ const start = async () => {
     app.get("/health", async () => {
       return { status: "ok", service: "specverse-backend" };
     });
+
+    await app.register(authRoutes);
+    await app.register(deviceRoutes);
+    await app.register(interactionRoutes);
 
     await sequelize.authenticate();
     app.log.info("Connected to PostgreSQL successfully");
